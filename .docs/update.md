@@ -2,6 +2,22 @@
 
 新しい記録を先頭に書く。追記時は先頭付近だけ読む。詳細な過去の経緯は `git log` を参照する。
 
+## 2026-11-07 共有メモリの記録ルールを簡素化
+
+- Anthropic の研究「The components of agent memory」（2026-11-06）を受けて見直した。同研究では、保存条件を固定ルールで与えると新しいモデルほど記憶の効果が落ち、「何のための記憶か」だけ伝えて判断を任せるほうが良かった。根拠を添えること、読めば分かる状態を保存しないこと、毎回読む層を小さな索引に保つことも推奨している。
+- `.docs/memory/` の4カテゴリファイル（pitfalls / environment / decisions / preferences）と固定書式を廃止し、目的と指針だけを `MEMORY.md` に置いた。メモは1ファイル1話題で必要時に作り、索引から相対リンクで辿る。
+- `.docs/knowledge/KNOWLEDGE.md` と lite の `.docs/knowledge.md` も固定書式をやめ、適用条件・知見・根拠が分かればよいとした。
+- 同研究で効果が出た wiki（Claude が保守する相互リンク付きページ群）は、大量の文書をまたぐ判断で効き、単一文書の課題では差がなく、保守しないと誤りが溜まる。開発ルールのリポジトリでは知見の量が少ないため採用せず、索引＋話題ファイルの構成に留めた。
+
+## 2026-11-07 Claude Code 公式ドキュメント（2026-11 時点）への追従
+
+- スキルの正本は `.agents/skills/` のまま維持し（Codex・Gemini CLI・Antigravity が読む）、Claude Code 用に `scripts/link-skills.ps1` で `.claude/skills/<name>` のジャンクションを作るようにした。Claude Code は `.claude/skills/` だけを探索するため、2026-10-02 の移行後は Claude Code でスキルが認識されていなかった。ジャンクションは Git に保存できないため `.gitignore` に入れ、clone・コピー後とスキル追加時に実行する。
+- Gemini CLI は既定で `GEMINI.md` を読むため、`.gemini/settings.json` の `context.fileName` で `AGENTS.md` を読ませるようにした。
+- 誤って Git 管理されていた `__pycache__/*.pyc` を追跡から外し、本格版・lite に `.gitignore` を追加した（`.env` 系、`CLAUDE.local.md`、`.claude/settings.local.json`、依存・キャッシュ）。
+- `.claude/settings.json`（本格版・lite）に `.env` / `.env.local` / `.env.*.local` の Read・Edit を `ask` で追加した。`AGENTS.md` §11 の「`.env` の実値は承認が必要」を設定で担保するため。`deny` にしないのは承認後の編集を可能にするため。
+- `AGENTS.md` のメンテナンス方針に、例外なく守らせる規則は強調語ではなく deny・hook・lint へ移す旨を追記した（公式: 強調を重ねても守られない規則は hook にする）。
+- 確認した公式の前提: `CLAUDE.md` は1ファイル200行未満が目安（本ファイルは約130行）、`CLAUDE.md` 等があると既定では `AGENTS.md` は読まれない（`/config` の Project instructions で併読可）、`@import` はコンテキスト量を減らさない。
+
 ## 2026-10-02 スキル配置ディレクトリの .agents/skills/ への移行
 
 - Claude Code および Antigravity など複数エージェントでの共通利用に対応するため、スキル配置先をルート直下の `skills/` から `.agents/skills/` に移動した。

@@ -1,0 +1,26 @@
+# 秘密情報（.env.example は管理する）
+.env
+.env.local
+.env.*.local
+CLAUDE.local.md
+.claude/settings.local.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+
+# Node / Svelte
+node_modules/
+.svelte-kit/
+dist/
+build/
+coverage/
+
+# Claude Code 用スキルのジャンクション（scripts/link-skills.ps1 で生成）
+.claude/skills/

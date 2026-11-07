@@ -2,7 +2,7 @@
 
 利用者の開発方針と安全確認の正本。新規プロジェクトの既定は Python / FastAPI と Svelte / Vite。既存プロジェクトは既存の技術・構成を尊重し、移行を自動実施しない。
 
-**メンテナンス方針**: 本ファイルは毎回読み込まれる。判断に必要な決定事項と安全確認だけを置き、手順・例・記録方法は `.docs/` に置く。同じ規則を複数箇所に書かない。機械検査へ移した規則は検査設定を正本とする。
+**メンテナンス方針**: 本ファイルは毎回読み込まれる。判断に必要な決定事項と安全確認だけを置き、手順・例・記録方法は `.docs/` に置く。同じ規則を複数箇所に書かない。例外なく守らせる規則は強調語を足さず、`.claude/settings.json` の deny・hook や lint / CI へ移し、その設定を正本とする。
 
 ## 0. 参照先
 
@@ -48,12 +48,12 @@ project-root/
 ├─ frontend/src/ frontend/tests/   # Svelte
 ├─ tests/                          # 統合・E2E・横断テスト
 ├─ docker/                         # Docker を使う場合
-├─ .agents/skills/                 # AI Agent 共通スキル
+├─ .agents/skills/                 # スキルの正本（Agent Skills 形式）
 ├─ .claude/settings.json           # Claude Code の共有設定（読み取り除外など）
 ├─ .docs/  README.md  AGENTS.md
 ```
 
-実装コードをルート直下に置かない（設定・文書・起動スクリプトは例外）。既存構成の一括移行はしない。既存構成内の小さな追加は通常作業、大規模な移設は §11 に従う。スキルは `.agents/skills/` に配置する。
+実装コードをルート直下に置かない（設定・文書・起動スクリプトは例外）。既存構成の一括移行はしない。既存構成内の小さな追加は通常作業、大規模な移設は §11 に従う。スキルの正本は `.agents/skills/`（Codex・Gemini CLI・Antigravity が読む）。Claude Code は `.claude/skills/` しか読まないため、`scripts/link-skills.ps1` でジャンクションを作る（Git 管理しない）。
 
 ## 5. 技術スタック
 

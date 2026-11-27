@@ -1,7 +1,7 @@
 # 秘密情報（.env.example は管理する）
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
 CLAUDE.local.md
 .claude/settings.local.json
 

@@ -2,11 +2,9 @@
   "permissions": {
     "ask": [
       "Read(**/.env)",
-      "Read(**/.env.local)",
-      "Read(**/.env.*.local)",
+      "Read(**/.env.*)",
       "Edit(**/.env)",
-      "Edit(**/.env.local)",
-      "Edit(**/.env.*.local)"
+      "Edit(**/.env.*)"
     ],
     "deny": [
       "Read(**/node_modules/**)",

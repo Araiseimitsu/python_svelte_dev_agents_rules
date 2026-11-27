@@ -23,6 +23,7 @@
 | Shared | 複数箇所で使う型・定数・純粋な共通処理 |
 
 依存は `Presentation → State → Application → Infrastructure` を基本とする。状態共有が不要なら Presentation から Application を呼んでよい。業務処理や変換が無い単純取得は State から Infrastructure を呼んでよい。空のラッパーを強制しない。
+たとえば1画面だけで使う単純な一覧取得は、その画面に置いた関数で読み込み・結果・エラーの状態を管理し、既存の API クライアントを呼んでよい。この関数が State の役割を担うため、専用のストアや中継用の Application は不要。
 Presentation から業務 API を直接呼ばない。コンポーネントの表示・フォーカス・サイズ計測に必要な DOM / ブラウザ API は、そのコンポーネント内で扱ってよい。
 Shared は上位層に依存させず、何でも集める置き場にしない。
 

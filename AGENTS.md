@@ -15,6 +15,7 @@
 | Frontend | `.docs/frontend-svelte.md` |
 | `.env` の作成・変更 | `.docs/env-examples.md` |
 | 外部ツール・外部 AI・Google Workspace | `.docs/providers.md` |
+| 技術選定・ツールの癖・未知の不具合で、他のプロジェクトの知見を確かめたいとき | `.docs/wiki.md`（個人 wiki の場所と使い方） |
 
 該当作業のときだけ読む。文書が無ければ既存設定から判断して進め、空の文書や構造を義務で生成しない。
 

@@ -1,5 +1,8 @@
 {
   "permissions": {
+    "allow": [
+      "Read(~/my_projects/llm-wiki/**)"
+    ],
     "ask": [
       "Read(**/.env)",
       "Read(**/.env.*)",

@@ -2,6 +2,14 @@
 
 新しい記録を先頭に書く。追記時は先頭付近だけ読む。詳細な過去の経緯は `git log` を参照する。
 
+## 2026-12-08 個人 wiki（llm-wiki）の参照を追加
+
+- プロジェクトをまたいで汎用知見を集める個人 wiki を `~/my_projects/llm-wiki` に作った。2026-11-07 にリポジトリ内では wiki を採用しなかったが、同研究で wiki が効くのは多くの文書をまたぐ判断であり、リポジトリをまたぐ集約先はこれに当たるため。
+- 本格版は `.docs/wiki.md` を新設し、`AGENTS.md` §0 の参照先に加えた。lite は `AGENTS.md` §9 に参照先と使い方を直接書いた。
+- 参照は技術選定・ツールの癖・未知の不具合のときだけとし、毎回は読まない。プロジェクトの文書と既存のコードを優先し、`applies_to`・`last_verified` を確かめてから使う。
+- 書き込みの方針は従来どおり。エージェントは `.docs/knowledge/` に貯めるだけで、wiki への取り込みは利用者が llm-wiki 側で依頼する。
+- `.claude/settings.json`（本格版・lite）の `allow` に `Read(~/my_projects/llm-wiki/**)` を加え、確認なしで読めるようにした。Gemini CLI の `includeDirectories` は、wiki 側の `AGENTS.md` まで読み込まれる可能性があるため設定していない。
+
 ## 2026-11-27 開発時の判断と検証基準を明確化
 
 - 通常版と軽量版で環境別の .env ファイルも Git 除外・Claude の操作確認に含めた。.env.example は Git 管理できる。

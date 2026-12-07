@@ -60,3 +60,6 @@
 | 仕様・構成・運用の重要な変更 | `.docs/update.md`（該当時のみ） |
 | 他でも通用する再利用可能な学び | `.docs/knowledge.md`（該当時のみ） |
 | Python を使う作業 | `.docs/python.md` |
+| 技術選定・ツールの癖・未知の不具合で、他のプロジェクトの知見を確かめたいとき | 個人 wiki `~/my_projects/llm-wiki/index.md`（無ければ飛ばす） |
+
+wiki は参考情報で、このフォルダの文書と既存のファイルを優先する。ページの `applies_to` と `last_verified` を確かめてから使い、wiki には書き込まない（学びは `.docs/knowledge.md` に書く）。
